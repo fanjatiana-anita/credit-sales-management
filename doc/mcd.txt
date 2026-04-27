@@ -1,0 +1,147 @@
+Client 
+id 
+nom 
+prenom 
+cin 
+telephone 
+adresse 
+
+Fournisseur 
+id 
+nom 
+emplacement 
+telephone 
+
+Status 
+id 
+status
+
+Categorie 
+id 
+nom 
+
+Pack 
+id 
+nom ---- ex : telephone + chargeur 
+description
+
+LignePack
+id 
+idPack 
+idProduit 
+quantite
+
+Produit 
+id 
+idCategorie
+nom 
+description 
+
+
+Commande 
+id 
+idClient 
+idStatus (EN COURS, LIVREE,...)
+montantEstimee(nullable)
+commentaire
+date 
+
+Detail_commande 
+id 
+idCommand 
+idProduit (nullable)
+idPack (nullable si idProduit non null)
+description (nullable si idProduit ou idPack non null) 
+budgetUnitaireAbordeeParClient (nullable si le client ne le precise pas)
+prixUnitairePrevuParMoi (nullable)
+quantite 
+
+Achat 
+id 
+idFournisseur 
+idCommand (nullable)
+date 
+
+
+LigneAchat 
+id 
+idAchat 
+idProduit(nullable)
+idPack(nullable si idProduit ou idCommand non null)
+quantite 
+prixUnitaire
+
+
+
+FrequencePaiment
+id 
+frequence -- mensuelle, journaliere, hebodmadaire
+
+
+Contrat 
+id 
+idClient (not null car les ventes ne veut pas dire que les clients en fais des commandes mais nous pouvons aussi acheter des produits interessant)
+idCommand(nullable si idClient null)
+montantTotal
+date 
+idFrequencePaiement 
+jourDuMois --int (nullable par exemple tous les 15eme du mois)
+jourSemaine --int (nullable si jourSemaine non null par exemple 1(tous les lundi) a 7)
+finDuMois --boolean (nullable si jourSemaine = null)
+idStatut (EN_COURS, TERMINE, EN_RETARD)
+resteAPayer 
+
+DetailContratVente
+id 
+idContrat
+idProduit (nullable)
+idPack(nullable si idProduit non null) 
+quantite 
+prixUnitaireVente 
+
+
+Echeance
+id 
+idContrat 
+datePrevue
+datePaiementReel
+montantPrevu
+montantPaye
+idStatut (PAYE / EN_RETARD / NON_PAYE) 
+
+
+Paiement
+id
+idEcheance
+date
+montant
+idPaiementType
+idStatus(valide / en attente)
+
+Parametres 
+id 
+code 
+valeur 
+(nombreJourMaxNonPaiement, pourcentageMaxPeriodeNonTolerePourRetardDePAiement) 
+
+TypeMouvementStock
+id 
+source
+
+PaiementType 
+id 
+type (cash, mobile money,etc .)
+
+
+
+MouvementStock
+id
+idProduit
+quantite
+date(positive ou negative)
+idTypeMouvement (achat, vente, retour...)
+
+
+
+
+
