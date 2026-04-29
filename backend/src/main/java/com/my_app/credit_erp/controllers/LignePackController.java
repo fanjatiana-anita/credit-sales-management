@@ -2,7 +2,7 @@ package com.my_app.credit_erp.controllers;
 
 import com.my_app.credit_erp.models.LignePack;
 import com.my_app.credit_erp.dto.LignePackDto;
-import com.my_app.credit_erp.dto.response.LignePackResponseDto;
+import com.my_app.credit_erp.dto.responses.LignePackResponseDto;
 import com.my_app.credit_erp.services.LignePackService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +28,7 @@ public class LignePackController {
     }
 
     @GetMapping("/{id}")
-    public LignePackResponseDto getById(@PathVariable Integer id) {
+    public LignePackResponseDto getById(@PathVariable int  id) {
         return packService.getById(id);
     }
 }

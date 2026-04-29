@@ -45,7 +45,7 @@ CREATE TABLE categories (
 
 CREATE TABLE produits (
     id SERIAL PRIMARY KEY,
-    categorie_id INT REFERENCES categories(id),
+    categorie_id int REFERENCES categories(id),
     nom VARCHAR(150),
     description TEXT
 );
@@ -58,9 +58,9 @@ CREATE TABLE packs (
 
 CREATE TABLE ligne_packs (
     id SERIAL PRIMARY KEY,
-    pack_id INT REFERENCES packs(id) ON DELETE CASCADE,
-    produit_id INT REFERENCES produits(id),
-    quantite INT NOT NULL CHECK (quantite > 0)
+    pack_id int REFERENCES packs(id) ON DELETE CASCADE,
+    produit_id int REFERENCES produits(id),
+    quantite int NOT NULL CHECK (quantite > 0)
 );
 
 -- =========================
@@ -69,8 +69,8 @@ CREATE TABLE ligne_packs (
 
 CREATE TABLE commandes (
     id SERIAL PRIMARY KEY,
-    client_id INT REFERENCES clients(id),
-    statut_id INT REFERENCES statuts(id),
+    client_id int REFERENCES clients(id),
+    statut_id int REFERENCES statuts(id),
     montant_estime NUMERIC(12,2),
     commentaire TEXT,
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -78,13 +78,13 @@ CREATE TABLE commandes (
 
 CREATE TABLE detail_commandes (
     id SERIAL PRIMARY KEY,
-    commande_id INT REFERENCES commandes(id) ON DELETE CASCADE,
-    produit_id INT REFERENCES produits(id),
-    pack_id INT REFERENCES packs(id),
+    commande_id int REFERENCES commandes(id) ON DELETE CASCADE,
+    produit_id int REFERENCES produits(id),
+    pack_id int REFERENCES packs(id),
     description TEXT,
     budget_unitaire_client NUMERIC(12,2),
     prix_unitaire_prevu NUMERIC(12,2),
-    quantite INT NOT NULL CHECK (quantite > 0),
+    quantite int NOT NULL CHECK (quantite > 0),
     CHECK (
         (produit_id IS NOT NULL)::int +
         (pack_id IS NOT NULL)::int +
@@ -98,17 +98,17 @@ CREATE TABLE detail_commandes (
 
 CREATE TABLE achats (
     id SERIAL PRIMARY KEY,
-    fournisseur_id INT REFERENCES fournisseurs(id),
-    commande_id INT REFERENCES commandes(id),
+    fournisseur_id int REFERENCES fournisseurs(id),
+    commande_id int REFERENCES commandes(id),
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE ligne_achats (
     id SERIAL PRIMARY KEY,
-    achat_id INT REFERENCES achats(id) ON DELETE CASCADE,
-    produit_id INT REFERENCES produits(id),
-    pack_id INT REFERENCES packs(id),
-    quantite INT NOT NULL CHECK (quantite > 0),
+    achat_id int REFERENCES achats(id) ON DELETE CASCADE,
+    produit_id int REFERENCES produits(id),
+    pack_id int REFERENCES packs(id),
+    quantite int NOT NULL CHECK (quantite > 0),
     prix_unitaire NUMERIC(12,2) NOT NULL,
     CHECK (
         (produit_id IS NOT NULL)::int +
@@ -127,24 +127,24 @@ CREATE TABLE frequence_paiements (
 
 CREATE TABLE contrats (
     id SERIAL PRIMARY KEY,
-    client_id INT NOT NULL REFERENCES clients(id),
-    commande_id INT REFERENCES commandes(id),
+    client_id int NOT NULL REFERENCES clients(id),
+    commande_id int REFERENCES commandes(id),
     montant_total NUMERIC(12,2) NOT NULL,
     reste_a_payer NUMERIC(12,2) NOT NULL,
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    frequence_paiement_id INT REFERENCES frequence_paiements(id),
-    jour_du_mois INT,
-    jour_semaine INT,
+    frequence_paiement_id int REFERENCES frequence_paiements(id),
+    jour_du_mois int,
+    jour_semaine int,
     fin_du_mois BOOLEAN,
-    statut_id INT REFERENCES statuts(id)
+    statut_id int REFERENCES statuts(id)
 );
 
 CREATE TABLE detail_contrat_ventes (
     id SERIAL PRIMARY KEY,
-    contrat_id INT REFERENCES contrats(id) ON DELETE CASCADE,
-    produit_id INT REFERENCES produits(id),
-    pack_id INT REFERENCES packs(id),
-    quantite INT NOT NULL CHECK (quantite > 0),
+    contrat_id int REFERENCES contrats(id) ON DELETE CASCADE,
+    produit_id int REFERENCES produits(id),
+    pack_id int REFERENCES packs(id),
+    quantite int NOT NULL CHECK (quantite > 0),
     prix_unitaire_vente NUMERIC(12,2) NOT NULL,
     CHECK (
         (produit_id IS NOT NULL)::int +
@@ -158,12 +158,12 @@ CREATE TABLE detail_contrat_ventes (
 
 CREATE TABLE echeances (
     id SERIAL PRIMARY KEY,
-    contrat_id INT REFERENCES contrats(id) ON DELETE CASCADE,
+    contrat_id int REFERENCES contrats(id) ON DELETE CASCADE,
     date_prevue DATE NOT NULL,
     date_paiement_reel DATE,
     montant_prevu NUMERIC(12,2) NOT NULL,
     montant_paye NUMERIC(12,2) DEFAULT 0,
-    statut_id INT REFERENCES statuts(id)
+    statut_id int REFERENCES statuts(id)
 );
 
 CREATE TABLE paiement_types (
@@ -173,11 +173,11 @@ CREATE TABLE paiement_types (
 
 CREATE TABLE paiements (
     id SERIAL PRIMARY KEY,
-    echeance_id INT REFERENCES echeances(id) ON DELETE CASCADE,
+    echeance_id int REFERENCES echeances(id) ON DELETE CASCADE,
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     montant NUMERIC(12,2) NOT NULL,
-    paiement_type_id INT REFERENCES paiement_types(id),
-    statut_id INT REFERENCES statuts(id)
+    paiement_type_id int REFERENCES paiement_types(id),
+    statut_id int REFERENCES statuts(id)
 );
 
 -- =========================
@@ -201,10 +201,10 @@ CREATE TABLE type_mouvement_stocks (
 
 CREATE TABLE mouvement_stocks (
     id SERIAL PRIMARY KEY,
-    produit_id INT REFERENCES produits(id),
-    quantite INT NOT NULL,
+    produit_id int REFERENCES produits(id),
+    quantite int NOT NULL,
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    type_mouvement_id INT REFERENCES type_mouvement_stocks(id)
+    type_mouvement_id int REFERENCES type_mouvement_stocks(id)
 );
 
 -- =========================
@@ -216,36 +216,36 @@ CREATE INDEX idx_contrats_client ON contrats(client_id);
 CREATE INDEX idx_echeances_contrat ON echeances(contrat_id);
 CREATE INDEX idx_paiements_echeance ON paiements(echeance_id);
 
-INSERT INTO clients (nom, prenom, cin, telephone, adresse) VALUES
+INSERT intO clients (nom, prenom, cin, telephone, adresse) VALUES
 ('Rakoto', 'Jean', 'CIN001', '0341234567', 'Antananarivo'),
 ('Rabe', 'Marie', 'CIN002', '0327654321', 'Fianarantsoa'),
 ('Andrianina', 'Paul', 'CIN003', '0331122334', 'Toamasina');
 
-INSERT INTO fournisseurs (nom, emplacement, telephone) VALUES
+INSERT intO fournisseurs (nom, emplacement, telephone) VALUES
 ('Tech Mada', 'Analakely', '0340001111'),
 ('Global Electronique', 'Behoririka', '0332223333');
 
-INSERT INTO statuts (statut) VALUES
+INSERT intO statuts (statut) VALUES
 ('EN_ATTENTE'),
 ('VALIDE'),
 ('ANNULE'),
 ('PAYE');
 
-INSERT INTO categories (nom) VALUES
+INSERT intO categories (nom) VALUES
 ('Electronique'),
 ('Accessoire');
 
-INSERT INTO produits (categorie_id, nom, description) VALUES
+INSERT intO produits (categorie_id, nom, description) VALUES
 (1, 'Smartphone Samsung A14', 'Telephone Android'),
 (1, 'Ordinateur Portable HP', 'Laptop 8Go RAM'),
 (2, 'Chargeur Universel', 'Charge rapide'),
 (2, 'Ecouteurs Bluetooth', 'Sans fil');
 
-INSERT INTO packs (nom, description) VALUES
+INSERT intO packs (nom, description) VALUES
 ('Pack Smartphone', 'Smartphone + accessoires'),
 ('Pack Bureau', 'Ordinateur + accessoires');
 
-INSERT INTO ligne_packs (pack_id, produit_id, quantite) VALUES
+INSERT intO ligne_packs (pack_id, produit_id, quantite) VALUES
 (1, 1, 1), -- smartphone
 (1, 3, 1), -- chargeur
 (1, 4, 1), -- ecouteurs
@@ -253,10 +253,10 @@ INSERT INTO ligne_packs (pack_id, produit_id, quantite) VALUES
 (2, 2, 1), -- laptop
 (2, 3, 1); -- chargeur
 
-INSERT INTO commandes (client_id, statut_id, montant_estime, commentaire)
+INSERT intO commandes (client_id, statut_id, montant_estime, commentaire)
 VALUES (1, 1, 1500000, 'Commande test client Rakoto');
 
-INSERT INTO detail_commandes 
+INSERT intO detail_commandes 
 (commande_id, produit_id, pack_id, description, budget_unitaire_client, prix_unitaire_prevu, quantite)
 VALUES
 -- Produit seul
@@ -268,24 +268,24 @@ VALUES
 -- Description libre
 (1, NULL, NULL, 'Table en bois sur mesure', 200000, 180000, 1);
 
-INSERT INTO achats (fournisseur_id, commande_id)
+INSERT intO achats (fournisseur_id, commande_id)
 VALUES (1, 1);
 
-INSERT INTO ligne_achats (achat_id, produit_id, pack_id, quantite, prix_unitaire)
+INSERT intO ligne_achats (achat_id, produit_id, pack_id, quantite, prix_unitaire)
 VALUES
 (1, 1, NULL, 1, 250000),
 (1, NULL, 1, 1, 350000);
 
-INSERT INTO frequence_paiements (frequence) VALUES
+INSERT intO frequence_paiements (frequence) VALUES
 ('MENSUEL'),
 ('HEBDOMADAIRE');
 
-INSERT INTO contrats 
+INSERT intO contrats 
 (client_id, commande_id, montant_total, reste_a_payer, frequence_paiement_id, jour_du_mois, statut_id)
 VALUES
 (1, 1, 1500000, 1500000, 1, 5, 1);
 
-INSERT INTO detail_contrat_ventes 
+INSERT intO detail_contrat_ventes 
 (contrat_id, produit_id, pack_id, quantite, prix_unitaire_vente)
 VALUES
 (1, 1, NULL, 1, 300000),

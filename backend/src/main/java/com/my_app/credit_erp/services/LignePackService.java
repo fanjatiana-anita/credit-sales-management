@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-import com.my_app.credit_erp.dto.response.LignePackResponseDto;
+import com.my_app.credit_erp.dto.responses.LignePackResponseDto;
 import com.my_app.credit_erp.models.Produit;
 
 @Service
@@ -43,7 +43,7 @@ public class LignePackService {
         return dto;
     }
 
-    public LignePackResponseDto getById(Integer id) {
+    public LignePackResponseDto getById(int  id) {
         LignePack l = packRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("LignePack introuvable"));
 

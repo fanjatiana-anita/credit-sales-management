@@ -1,12 +1,19 @@
 package com.my_app.credit_erp.models;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "detail_commandes")
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class DetailCommande {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

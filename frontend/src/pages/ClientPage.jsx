@@ -2,6 +2,8 @@ import { useState,useEffect } from "react";
 import api from '../api'
 import MessageCard from "../components/messages/MessageCard";
 import { clientService } from "../services/clientService";
+import ClientForm from "../components/form/ClientForm";
+import ClientTable from "../components/list/ClientTable";
 
 const ClientPage = () => {
     const [clients,setClients] = useState([]);
@@ -40,43 +42,11 @@ const ClientPage = () => {
         <div>
             <div>
                 <h2>Ajouter un client</h2>
-                <form onSubmit={handleCreate}>
-                    <input placeholder="Nom" value = {newClient.nom} onChange={e => setNewClient({...newClient,nom:e.target.value})} />
-                    <input placeholder="Prenom" value = {newClient.prenom} onChange={e => setNewClient({...newClient,prenom:e.target.value})} />
-                    <input placeholder="cin" value = {newClient.cin} onChange={e => setNewClient({...newClient,cin:e.target.value})} />
-                    <input placeholder="Telephone" value = {newClient.telephone} onChange={e => setNewClient({...newClient,telephone:e.target.value})} />
-                    <input placeholder="Adresse" value = {newClient.adresse} onChange={e => setNewClient({...newClient,adresse:e.target.value})} />
-                    <button type="submit">Enregistrer</button>
-                </form>
+                <ClientForm newClient={newClient} setNewClient={setNewClient} onSubmit={handleCreate}/>
             </div>
             <div>
                 <h2>Liste des Clients</h2>
-                    <table border={1}>
-                        <thead>
-                            <tr>
-                                <th>Nom</th>
-                                <th>Prenom</th>
-                                <th>CIN</th>
-                                <th>Telephone</th>
-                                <th>Adresse</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {
-                                clients.map((c) => (
-                                    <tr key={c.id}>
-                                        <td>{c.nom}</td>
-                                        <td>{c.prenom}</td>
-                                        <td>{c.cin}</td>
-                                        <td>{c.telephone}</td>
-                                        <td>{c.adresse}</td>
-                                        <td><button onClick={()=> console.log(`Modification du client : ${c.id}`)}>Modifier</button></td>
-                                    </tr>
-                                ) )
-                            }
-
-                        </tbody>
-                    </table>
+                <ClientTable clients={clients}/>
             </div>
             
             {error && <MessageCard mess={error} />}

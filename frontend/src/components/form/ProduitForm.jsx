@@ -1,11 +1,14 @@
-const ProduitForm = (newProduit,setNewProduit,onSubmit) => { 
+const ProduitForm = ({newProduit,setNewProduit,categories,onSubmit}) => { 
+
+               
+                        
     return (
         <form onSubmit={onSubmit}>
             <input type="text" placeholder='Nom' value={newProduit.nom} onChange={(e) => {setNewProduit({...newProduit,nom:e.target.value})}} />
             <select value={newProduit.idCategorie} onChange={(e) => {setNewProduit({...newProduit,idCategorie:e.target.value})}}>
                 <option value="">Choisir une categorie</option>
                 {
-                    categories.map(c => (
+                    Array.isArray(categories) && categories.map(c => (
                         <option key={c.id} value={c.id}>{c.nom}</option>
                     ))
                 }

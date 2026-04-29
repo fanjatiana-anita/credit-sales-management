@@ -11,7 +11,7 @@ import jakarta.validation.Valid;
 
 import java.util.List;
 
-import com.my_app.credit_erp.dto.response.PackResponseDto;
+import com.my_app.credit_erp.dto.responses.PackResponseDto;
 
 @RestController 
 @RequestMapping("/api/packs")
@@ -30,7 +30,7 @@ public class PackController {
         return packService.saveFullPack(pack);
     }
     @GetMapping("/{id}")
-    public PackResponseDto getById(@PathVariable Integer id) {
+    public PackResponseDto getById(@PathVariable int  id) {
         return packService.getById(id);
     }
 

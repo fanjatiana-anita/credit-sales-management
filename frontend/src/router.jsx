@@ -5,6 +5,7 @@ import FournisseurPage from './pages/FournisseurPage';
 import CategoriePage from './pages/CategoriePage';
 import ProduitPage from './pages/ProduitPage';
 import PackPage from './pages/PackPage';
+import CommandePage from './pages/CommandePage';
 
 const AppRouter = () => {
     return (
@@ -16,6 +17,7 @@ const AppRouter = () => {
                 <Route path='/categories' element={<CategoriePage/>}></Route>
                 <Route path='/produits' element={<ProduitPage/>}></Route>
                 <Route path='/packs' element={<PackPage/>}></Route>
+                <Route path='/commandes' element={<CommandePage/>}></Route>
                 {/* <Route path='/'></Route> */}
             </Routes>
         

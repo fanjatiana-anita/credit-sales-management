@@ -2,7 +2,7 @@ package com.my_app.credit_erp.models;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "mouvement_stocks")
@@ -17,7 +17,7 @@ public class MouvementStock {
     private Produit produit;
 
     private int quantite;
-    private LocalDateTime date;
+    private LocalDate date;
 
     @ManyToOne
     @JoinColumn(name = "type_mouvement_id")

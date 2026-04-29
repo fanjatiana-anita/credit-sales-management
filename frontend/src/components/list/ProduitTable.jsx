@@ -1,4 +1,4 @@
-const ProduitTable = (produits) => {
+const ProduitTable = ({produits}) => {
     return (
         <table border = {1}>
             <thead>
@@ -10,7 +10,7 @@ const ProduitTable = (produits) => {
             </thead>
             <tbody>
                 {
-                    produits.map(c => (
+                    Array.isArray(produits) && produits.map(c => (
                         <tr key={c.id}>
                             <td>{c.nom}</td>
                             <td>{c.categorie.nom}</td>

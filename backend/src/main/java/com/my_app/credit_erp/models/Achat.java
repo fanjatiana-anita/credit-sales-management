@@ -2,7 +2,7 @@ package com.my_app.credit_erp.models;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "achats")
@@ -20,6 +20,6 @@ public class Achat {
     @JoinColumn(name = "commande_id")
     private Commande commande;
 
-    private LocalDateTime date;
+    private LocalDate date;
 
 }

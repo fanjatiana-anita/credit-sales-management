@@ -1,4 +1,4 @@
-package com.my_app.credit_erp.dto.response;
+package com.my_app.credit_erp.dto.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

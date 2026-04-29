@@ -3,7 +3,7 @@ package com.my_app.credit_erp.models;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "contrats")
@@ -24,14 +24,14 @@ public class Contrat {
     private BigDecimal montantTotal;
     private BigDecimal resteApayer;
 
-    private LocalDateTime date;
+    private LocalDate date;
 
     @ManyToOne
     @JoinColumn(name = "frequence_paiement_id")
     private FrequencePaiement frequencePaiement;
 
-    private Integer jour_du_mois;
-    private Integer jour_semaine;
+    private int  jour_du_mois;
+    private int  jour_semaine;
     private Boolean fin_du_mois;
 
     @ManyToOne

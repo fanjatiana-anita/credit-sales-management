@@ -1,6 +1,8 @@
 import {useState,useEffect} from 'react';
 import MessageCard from '../components/messages/MessageCard';
 import { categorieService } from '../services/categorieService';
+import CategorieForm from '../components/form/CategorieForm';
+import CategorieTable from '../components/list/CategorieTable';
 
 const CategoriePage = () => {
 
@@ -43,34 +45,11 @@ const CategoriePage = () => {
         <div>
             <div>
                 <h2>Creation de categorie</h2>
-                <form onSubmit={handleCreate}>
-                    <input type="text" placeholder='Nom' value={newCategorie.nom} onChange={(e) => {setNewCategorie({...newCategorie,nom:e.target.value})}} />
-                    <button type='submit'>Create</button>
-                </form>
+                <CategorieForm newCategorie={newCategorie} setNewCategorie={setNewCategorie} onSubmit={handleCreate}/>
             </div>
             <div>
                 <h2>Liste de categories</h2>
-                <table border = {1}>
-                    <thead>
-                        <tr>
-                            <th>Nom</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {
-                            
-                            categories?.map(c => (
-                                <tr key={c.id}>
-                                    <td>{c.nom}</td>
-                                    <td><button onClick={()=> {console.log(`Modification de categorie : ${c.id}`)}}>Modifier</button></td>
-                                </tr>
-
-                            ))
-                        }
-                       
-                    </tbody>
-
-                </table>
+                <CategorieTable categories={categories}/>
             </div>
             {error && <MessageCard mess={error}/>}
         </div>

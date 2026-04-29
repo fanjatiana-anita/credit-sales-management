@@ -9,6 +9,7 @@ function MessageCard ({mess}) {
                     </p>
                 ))
             } */}
+            {typeof mess === "string" ? mess : JSON.stringify(mess)}
             <strong>Veuillez corriger les erreurs du formulaire</strong>
 
             {/* <ul>

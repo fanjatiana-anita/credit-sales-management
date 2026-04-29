@@ -1,6 +1,8 @@
 import { useEffect,useState } from "react";
 import MessageCard from "../components/messages/MessageCard";
 import { fournisseurService } from "../services/fournisseurService";
+import FournisseurForm from "../components/form/FournisseurForm";
+import FournisseurTable from "../components/list/FournisseurTable";
 
 function FournisseurPage() {
     const[fournisseurs,setFournisseurs] = useState([]);
@@ -44,35 +46,11 @@ function FournisseurPage() {
         <div>
             <div>
                 <h2>Formulaire de creation de fournisseur</h2>
-                <form onSubmit={handleCreate}>
-                    <input placeholder="Nom" value={newFournisseur.nom} onChange={(e)=>{setNewFournisseur({...newFournisseur,nom:e.target.value})}} />
-                    <input placeholder="Emplacement" value={newFournisseur.emplacement} onChange={(e) => {setNewFournisseur({...newFournisseur,emplacement:e.target.value})}}/>
-                    <input placeholder="Contact" value={newFournisseur.telephone} onChange={(e) => {setNewFournisseur({...newFournisseur,telephone:e.target.value})}}/>
-                    <button type="submit">Ajouter</button>
-                </form>
+                <FournisseurForm newFournisseur={newFournisseur} setNewFournisseur={setNewFournisseur} onSubmit={handleCreate}/>
+             
             </div>
             <h2>Liste des fournisseurs</h2>
-            <table border={1}>
-                <thead>
-                    <tr>
-                        <th>Nom</th>
-                        <th>Emplacement</th>
-                        <th>Telephone</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {
-                        fournisseurs.map((f) => (
-                            <tr key={f.id}>
-                                <td>{f.nom}</td>
-                                <td>{f.emplacement}</td>
-                                <td>{f.telephone}</td>
-                                <td><button onClick={()=>console.log(`Modificaiton des infos du fournisseur ${f.id}`)}>Modifier</button></td>
-                            </tr>
-                        ) )
-                    }
-                </tbody>
-            </table>
+            <FournisseurTable fournisseurs={fournisseurs}/>
             {error && <MessageCard mess={error}/>}
         </div>
     );

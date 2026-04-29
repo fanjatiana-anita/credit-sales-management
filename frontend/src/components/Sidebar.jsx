@@ -14,6 +14,7 @@ const Sidebar = ()=> {
                 <Link to="/categories">Categories</Link>
                 <Link to="/produits">Produits</Link>
                 <Link to="/packs">Packs</Link>
+                <Link to="/commandes">Commandes</Link>
             </div>
         </div>
     );

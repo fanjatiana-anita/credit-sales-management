@@ -16,8 +16,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-import com.my_app.credit_erp.dto.response.LignePackResponseDto;
-import com.my_app.credit_erp.dto.response.PackResponseDto;
+import com.my_app.credit_erp.dto.responses.LignePackResponseDto;
+import com.my_app.credit_erp.dto.responses.PackResponseDto;
 import com.my_app.credit_erp.models.LignePack;
 
 import lombok.Data;
@@ -60,7 +60,7 @@ public class PackService {
         return packRepository.findById(id);
     }
 
-    // public PackResponseDto getById(Integer id) {
+    // public PackResponseDto getById(int  id) {
     //     Pack l = packRepository.findById(id)
     //         .orElseThrow(() -> new RuntimeException("LignePack introuvable"));
 
@@ -75,7 +75,7 @@ public class PackService {
     //     return dto;
     // }
 
-    public PackResponseDto getById(Integer id) {
+    public PackResponseDto getById(int  id) {
         Pack p = packRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Pack introuvable"));
 
